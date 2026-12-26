@@ -21,7 +21,7 @@ add_compile_options(
 if(ARCH STREQUAL "x86_64")
     add_compile_options(-m64 -march=x86-64 -msse2 -mfpmath=sse -mstackrealign)
 elseif(ARCH STREQUAL "arm64")
-    if(APPLE)
+    if(APPLE AND NOT IOS)
         add_compile_options(-march=armv8.5-a+simd)
     else()
         add_compile_options(-march=armv8-a)

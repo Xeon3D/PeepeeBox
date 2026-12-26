@@ -24,8 +24,8 @@ if(APPLE)
     set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
 endif()
 
-if(ANDROID)
-    # Android: the emulator is a shared library (libPeepeeBox.so) that the
+if(ANDROID OR IOS)
+    # Android, iOS: the emulator is a shared library (libPeepeeBox.so) that the
     # app loads; its platform layer is android/native.
     set(PPB_ADD_EXECUTABLE add_library)
     set(PPB_EXE_KIND SHARED)
@@ -153,7 +153,7 @@ target_link_libraries(86Box
     utils
     vid
 )
-if(NOT ANDROID)
+if(NOT ANDROID AND NOT IOS)
     target_link_libraries(86Box plat ui) # the Qt or SDL front end's
 endif()
 
@@ -172,7 +172,7 @@ if(STATIC_BUILD)
     endif()
 endif()
 
-if(APPLE)
+if(APPLE AND NOT IOS)
     # Force using the newest library if it's installed by homebrew
     set(CMAKE_FIND_FRAMEWORK LAST)
 
@@ -255,7 +255,7 @@ if(WIN32)
         get_filename_component(CMAKE_INSTALL_PREFIX_ABSOLUTE \${CMAKE_INSTALL_PREFIX} ABSOLUTE)
         fixup_bundle(\"\${CMAKE_INSTALL_PREFIX_ABSOLUTE}/$<TARGET_FILE_NAME:86Box>\" \"\" \"\")"
     COMPONENT Runtime)
-elseif(APPLE AND NOT QT)
+elseif(APPLE AND NOT QT AND NOT IOS)
     install(CODE "
         include(BundleUtilities)
         get_filename_component(CMAKE_INSTALL_PREFIX_ABSOLUTE \${CMAKE_INSTALL_PREFIX} ABSOLUTE)
@@ -299,7 +299,7 @@ add_subdirectory(sound)
 add_subdirectory(utils)
 add_subdirectory(video)
 
-if (APPLE)
+if (APPLE AND NOT IOS)
     add_subdirectory(mac)
 endif()
 
@@ -307,6 +307,8 @@ add_subdirectory(osd)
 
 if(ANDROID)
     add_subdirectory(${CMAKE_SOURCE_DIR}/android/native android) # the Android app's platform layer
+elseif(IOS)
+    add_subdirectory(${CMAKE_SOURCE_DIR}/ios/native ios) # the iOS app's platform layer
 elseif (QT)
     add_subdirectory(qt)
 else()

@@ -128,7 +128,11 @@ pp_apply_machine(void)
     fpu_softfloat = 0;
 
     cpu_waitstates           = 0;
+#ifdef USE_DYNAREC
     cpu_use_dynarec          = 1;
+#else
+    cpu_use_dynarec          = 0; /* built without the recompiler (iOS) */
+#endif
     cpu_override             = 0;
     cpu_override_interpreter = 0;
 
