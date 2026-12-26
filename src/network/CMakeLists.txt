@@ -37,8 +37,8 @@ list(APPEND net_sources
     utils/getline.c
 )
 
-if(ANDROID)
-    # Android: no libslirp (it needs glib); fun.net runs over the switch
+if(ANDROID OR IOS)
+    # Android, iOS: no libslirp (it needs glib); fun.net runs over the switch
     # or the modem's TCP line.
     add_compile_definitions(NO_SLIRP)
 else()

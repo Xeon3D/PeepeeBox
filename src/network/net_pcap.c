@@ -77,7 +77,7 @@ enum {
     NET_EVENT_MAX
 };
 
-#ifdef __APPLE__
+#if defined(__APPLE__) && !defined(PPB_IOS) /* iOS: no libpcap headers */
 #    include <pcap/pcap.h>
 #else
 typedef int          bpf_int32;

@@ -82,6 +82,10 @@ elseif(OPENAL)
     if(ANDROID)
         target_link_libraries(86Box OpenSLES) # Android's OpenAL Soft is static, on OpenSL ES
     endif()
+    if(IOS AND APPLE)
+        # iOS: OpenAL Soft is static, on Core Audio
+        target_link_libraries(86Box "-framework AudioToolbox" "-framework CoreAudio" "-framework CoreFoundation" "-framework AVFoundation" "-framework Foundation")
+    endif()
 
     target_sources(snd PRIVATE openal.c)
 else()
